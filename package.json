@@ -2,7 +2,7 @@
   "name": "@samyok/annoy",
   "version": "1.1.0",
   "description": "Native Node.js bindings for Spotify's Annoy — fast approximate nearest neighbor search",
-  "main": "dist/index.cjs",
+  "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
   "exports": {
@@ -12,8 +12,8 @@
         "default": "./dist/index.mjs"
       },
       "require": {
-        "types": "./dist/index.d.cts",
-        "default": "./dist/index.cjs"
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
       }
     }
   },
@@ -22,7 +22,7 @@
     "build:native": "node-gyp rebuild",
     "build:ts": "tsup",
     "build": "npm run build:native && npm run build:ts",
-    "test": "npm run build:ts && node dist/test.cjs",
+    "test": "npm run build:ts && node dist/test.js && node --input-type=module -e \"import('./dist/test.mjs')\"",
     "prepublishOnly": "npm run build:ts"
   },
   "keywords": [
