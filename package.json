@@ -1,0 +1,59 @@
+{
+  "name": "@samyok/annoy",
+  "version": "1.0.0",
+  "description": "Native Node.js bindings for Spotify's Annoy — fast approximate nearest neighbor search",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "install": "node-gyp rebuild",
+    "build:native": "node-gyp rebuild",
+    "build:ts": "tsc",
+    "build": "npm run build:native && npm run build:ts",
+    "test": "npm run build:ts && node dist/test.js",
+    "prepublishOnly": "npm run build:ts"
+  },
+  "keywords": [
+    "annoy",
+    "approximate-nearest-neighbors",
+    "nearest-neighbor",
+    "knn",
+    "vector-search",
+    "similarity-search",
+    "embeddings",
+    "native",
+    "n-api",
+    "node-addon"
+  ],
+  "author": "samyok",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samyok/annoy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/samyok/annoy/issues"
+  },
+  "homepage": "https://github.com/samyok/annoy#readme",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "dependencies": {
+    "node-addon-api": "^8.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.7.0",
+    "node-gyp": "^11.2.0",
+    "typescript": "^5.8.3"
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "src/addon.cc",
+    "deps/annoy/src/annoylib.h",
+    "deps/annoy/src/kissrandom.h",
+    "deps/annoy/src/mman.h",
+    "binding.gyp",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "Apache-2.0"
+}
