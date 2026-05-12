@@ -1,15 +1,28 @@
 {
   "name": "@samyok/annoy",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Native Node.js bindings for Spotify's Annoy — fast approximate nearest neighbor search",
-  "main": "dist/index.js",
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
   "scripts": {
     "install": "node-gyp rebuild",
     "build:native": "node-gyp rebuild",
-    "build:ts": "tsc",
+    "build:ts": "tsup",
     "build": "npm run build:native && npm run build:ts",
-    "test": "npm run build:ts && node dist/test.js",
+    "test": "npm run build:ts && node dist/test.cjs",
     "prepublishOnly": "npm run build:ts"
   },
   "keywords": [
@@ -42,11 +55,11 @@
   "devDependencies": {
     "@types/node": "^25.7.0",
     "node-gyp": "^11.2.0",
+    "tsup": "^8.5.1",
     "typescript": "^5.8.3"
   },
   "files": [
-    "dist/**/*.js",
-    "dist/**/*.d.ts",
+    "dist",
     "src/addon.cc",
     "deps/annoy/src/annoylib.h",
     "deps/annoy/src/kissrandom.h",

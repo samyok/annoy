@@ -1,4 +1,7 @@
+import { createRequire } from "module";
 import * as path from "path";
+
+const _require = createRequire(__filename);
 
 interface NativeIndex {
   addItem(index: number, vector: number[]): void;
@@ -36,7 +39,7 @@ interface NativeAddon {
   AnnoyIndexDotProduct: new (f: number) => NativeIndex;
 }
 
-const addon: NativeAddon = require(
+const addon: NativeAddon = _require(
   path.join(__dirname, "..", "build", "Release", "annoy.node")
 );
 
